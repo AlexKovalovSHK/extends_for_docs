@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Saver</title>
+    <style>
+      body {
+        width: 320px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 15px;
+        background-color: #f9f9f9;
+        color: #333;
+      }
+
+      h2 {
+        text-align: center;
+        margin-top: 0;
+        color: #2c3e50;
+        font-size: 18px;
+      }
+
+      h3 {
+        text-align: center;
+        margin-top: 0;
+        color: #3571b7;
+        font-size: 12px;
+      }
+
+      .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      button {
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .btn-txt {
+        background-color: #ecf0f1;
+        color: #2c3e50;
+        border: 1px solid #bdc3c7;
+      }
+
+      .btn-md {
+        background-color: #34495e;
+        color: white;
+      }
+
+      .btn-pdf {
+        background-color: #e74c3c;
+        color: white;
+      }
+
+      #status {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 13px;
+        color: #7f8c8d;
+        min-height: 20px;
+      }
+
+      /* Simple spinner */
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #3498db;
+        border-radius: 50%;
+        width: 14px;
+        height: 14px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-right: 5px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h3>🏠 Heating reporting tools</h3>
+    <h2>Save content</h2>
+    <div class="btn-container">
+      <button id="btn-txt" class="btn-txt">Download TXT</button>
+      <button id="btn-md" class="btn-md">Download Markdown</button>
+      <button id="btn-pdf" class="btn-pdf">Download PDF</button>
+      <button
+        id="btn-xls"
+        class="btn-xls"
+        style="background-color: #27ae60; color: white"
+      >
+        Download Excel
+      </button>
+    </div>
+    <div id="status"></div>
+
+    <hr />
+
+    <h3 id="donate-toggle" style="cursor: pointer; user-select: none; margin-top: 20px;">
+      Give the programmer a cup of coffee ☕
+    </h3>
+
+    <div
+      id="donate-content"
+      style="display: none; flex-direction: column; gap: 10px"
+    >
+      <!-- PayPal -->
+      <a
+        href="https://www.paypal.com/donate/?hosted_button_id=7LXNC6G643HJ8"
+        target="_blank"
+        style="text-decoration: none"
+      >
+        <button
+          style="
+            width: 100%;
+            background: #0070ba;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+          "
+        >
+          PayPal
+        </button>
+      </a>
+
+      <!-- BTC -->
+      <div
+        class="crypto-row"
+        style="
+          font-size: 12px;
+          color: #555;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        "
+      >
+        <b>BTC:</b>
+        <span
+          id="btc-address"
+          class="crypto-address"
+          style="
+            max-width: 180px;
+            display: inline-block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          "
+        >
+          bc1qvtruyqhts9szkcxpxv5q70dnev6mxsna8espay
+        </span>
+        <button
+          class="copy-btn"
+          data-target="btc-address"
+          style="padding: 2px 6px; font-size: 10px; cursor: pointer"
+        >
+          Copy
+        </button>
+      </div>
+
+      <!-- ETH / USDT -->
+      <div
+        class="crypto-row"
+        style="
+          font-size: 12px;
+          color: #555;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        "
+      >
+        <b>ETH / USDT:</b>
+        <span
+          id="eth-address"
+          class="crypto-address"
+          style="
+            max-width: 180px;
+            display: inline-block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          "
+        >
+          0x51762F1Bf96302c7B225E1c121B3400f093Fe87b
+        </span>
+        <button
+          class="copy-btn"
+          data-target="eth-address"
+          style="padding: 2px 6px; font-size: 10px; cursor: pointer"
+        >
+          Copy
+        </button>
+      </div>
+
+      <!-- Solana -->
+      <div
+        class="crypto-row"
+        style="
+          font-size: 12px;
+          color: #555;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        "
+      >
+        <b>SOL:</b>
+        <span
+          id="sol-address"
+          class="crypto-address"
+          style="
+            max-width: 180px;
+            display: inline-block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          "
+        >
+          7to8upTRWtw6runBokYb6Xz4Vtt6QKmw8QjH2wQsjBbm
+        </span>
+        <button
+          class="copy-btn"
+          data-target="sol-address"
+          style="padding: 2px 6px; font-size: 10px; cursor: pointer"
+        >
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
